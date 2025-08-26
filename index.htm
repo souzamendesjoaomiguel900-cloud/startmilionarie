@@ -1,0 +1,372 @@
+<!<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-book de Marketing Digital — Domine suas Vendas</title>
+  <meta name="description" content="Aprenda estratégias práticas de marketing digital para vender todos os dias. Oferta de lançamento com bônus e garantia total!" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="E-book de Marketing Digital — Domine suas Vendas" />
+  <meta property="og:description" content="Aprenda estratégias práticas de marketing digital para vender todos os dias. Oferta de lançamento com bônus e garantia total!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://exemplo.com/ebook" />
+  <meta property="og:image" content="https://exemplo.com/imagens/capa-ebook.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>"> 
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Paleta vibrante e fácil de ajustar */
+      --bg: #0f1020;
+      --text: #101014;
+      --white: #ffffff;
+      --brand: #7c3aed; /* roxo */
+      --brand-2: #06b6d4; /* ciano */
+      --brand-3: #f59e0b; /* âmbar */
+      --brand-4: #ef4444; /* vermelho */
+      --muted: #6b7280;
+      --card: #0b0c1b;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --grad: linear-gradient(135deg, var(--brand) 0%, #ff4d6d 40%, var(--brand-2) 80%, #22c55e 100%);
+    }
+
+    /* Reset básico */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--white);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.35), transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(6,182,212,.25), transparent 60%),
+                  radial-gradient(1000px 500px at 50% 110%, rgba(239,68,68,.18), transparent 60%),
+                  var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    h1,h2,h3{font-family:Poppins, Inter, sans-serif;margin:0 0 .6rem}
+    h1{font-size: clamp(2rem, 5vw, 3.2rem);line-height:1.1}
+    h2{font-size: clamp(1.5rem, 3.5vw, 2.2rem)}
+    p{margin:0 0 1rem}
+
+    /* Componentes */
+    .container{width:min(1100px, 92%);margin-inline:auto}
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding: .95rem 1.25rem; border:0; border-radius: 999px; font-weight:700;
+      background: var(--grad); color: var(--white); box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .2s ease; cursor:pointer;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,.4)}
+    .btn.secondary{background:linear-gradient(135deg,#0ea5e9,#22c55e)}
+
+    .pill{display:inline-block;padding:.35rem .7rem;border-radius:999px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15)}
+
+    .nav{position:fixed;top:0;inset-inline:0;background: rgba(15,16,32,.6);backdrop-filter: blur(10px);z-index:50;border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+    .nav a{opacity:.9}
+    .menu{display:flex;gap:1rem;align-items:center}
+    .menu a{font-weight:600}
+
+    /* Hero */
+    .hero{padding-top: 88px;}
+    .hero-inner{display:grid;grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items:center; padding: 3rem 0 2rem}
+    .badge{display:flex;gap:.6rem;align-items:center}
+    .title-gradient{background: var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-card{
+      background: radial-gradient(600px 200px at 0% 0%, rgba(124,58,237,.25), transparent 60%),
+                  radial-gradient(600px 200px at 100% 100%, rgba(6,182,212,.2), transparent 60%),
+                  linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.1); padding:1.25rem; border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+
+    .cover{aspect-ratio: 3/4; border-radius: 14px; background: linear-gradient(160deg, #111427, #1b1e3a); border:1px solid rgba(255,255,255,.1); position:relative; overflow:hidden}
+    .cover::after{content:""; position:absolute; inset:-40%; background: conic-gradient(from 0deg, rgba(124,58,237,.5), rgba(6,182,212,.5), rgba(245,158,11,.5), rgba(239,68,68,.5), rgba(124,58,237,.5)); filter: blur(30px); animation: spin 12s linear infinite}
+    @keyframes spin{to{transform:rotate(1turn)}}
+
+    .prices{display:flex;align-items:flex-end; gap:.75rem; margin:1rem 0}
+    .price-old{text-decoration:line-through;opacity:.7}
+    .price-now{font-size:clamp(1.6rem,3.8vw,2.4rem);font-weight:800}
+
+    /* Seções genéricas */
+    section{padding: 3rem 0}
+    .grid{display:grid; gap: 1.25rem}
+    .grid-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .grid-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); padding:1.2rem; border-radius: var(--radius)}
+
+    /* Seção depoimentos */
+    .quote{font-size:1rem}
+    .stars{letter-spacing:2px}
+
+    /* FAQ */
+    details{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding: .9rem 1rem}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Rodapé */
+    footer{padding:2rem 0;border-top:1px solid rgba(255,255,255,.08);color:#cbd5e1;font-size:.95rem}
+
+    /* Responsivo */
+    @media (max-width: 980px){.hero-inner{grid-template-columns: 1fr}.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- Navegação -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo" style="display:flex;align-items:center;gap:.6rem;font-weight:800">
+        <span style="font-size:1.4rem">🚀</span>
+        <span>Marketing que Vende</span>
+      </a>
+      <div class="menu">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#sumario">Conteúdo</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#preco">Oferta</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-card">
+        <div class="badge">
+          <span class="pill">Novo • Edição 2025</span>
+          <span class="pill" style="background: rgba(16,185,129,.2); border-color: rgba(16,185,129,.35)">+5 bônus</span>
+          <span class="pill" style="background: rgba(245,158,11,.2); border-color: rgba(245,158,11,.35)">Garantia 7 dias</span>
+        </div>
+        <h1 style="margin-top:.6rem">Domine o <span class="title-gradient">Marketing Digital</span> e Venda Todos os Dias</h1>
+        <p style="font-size:1.1rem;opacity:.95">Um guia prático e direto ao ponto para criar audiências, produzir ofertas irresistíveis e construir um funil que funciona no automático.</p>
+        <ul style="margin:1rem 0 0; padding-left:1.1rem; opacity:.95">
+          <li>Estratégias de tráfego orgânico e pago</li>
+          <li>Modelos prontos de copy e criativos</li>
+          <li>Funis de vendas testados em campo</li>
+        </ul>
+        <div class="prices">
+          <span class="price-old">R$ 29,90 </span>
+          <span class="price-now">R$ 7,90</span>
+          <span class="pill" style="background:rgba(124,58,237,.25);border-color:rgba(124,58,237,.35)">-47%</span>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn" href="#preco">Quero meu E-book</a>
+          <a class="btn secondary" href="#amostra">Baixar amostra</a>
+        </div>
+        <p style="margin-top:.6rem;color:#cbd5e1;font-size:.9rem">Pagamento único • Acesso imediato • Atualizações grátis</p>
+      </div>
+      <div>
+        <div class="cover">
+          <!-- Substitua pela imagem da sua capa -->
+          <img src="https://i.imgur.com/8R8ElcS.jpeg" alt="Capa do e-book Marketing Digital" style="position:relative; z-index:2; mix-blend:screen; opacity:.9">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Provas sociais rápidas -->
+  <section aria-label="provas sociais">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card"><strong>8.000+</strong> alunos impactados</div>
+        <div class="card"><strong>4.9/5</strong> média de satisfação</div>
+        <div class="card"><strong>R$ 1Mi+</strong> em vendas geradas por alunos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section id="beneficios">
+    <div class="container">
+      <h2>Por que este e-book é diferente?</h2>
+      <p>Você vai aplicar o que lê. Sem enrolação, com checklists, templates e estudos de caso reais.</p>
+      <div class="grid grid-3" style="margin-top:1rem">
+        <div class="card">
+          <h3>Conteúdo Mão na Massa</h3>
+          <p>Passo a passo para implementar hoje mesmo: da pesquisa à oferta e distribuição.</p>
+        </div>
+        <div class="card">
+          <h3>Funis Comprovados</h3>
+          <p>Modelos prontos de funil e campanhas para captação, nutrição e conversão.</p>
+        </div>
+        <div class="card">
+          <h3>Copy que Converte</h3>
+          <p>Estruturas de headlines, argumentos e CTAs baseadas em testes A/B.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amostra -->
+  <section id="amostra">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>Baixe uma amostra gratuita</h2>
+          <p>Receba o 1º capítulo + checklist de planejamento de campanhas.</p>
+          <form onsubmit="event.preventDefault(); alert('Obrigado! Verifique seu e-mail para baixar a amostra.');" style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+            <input required type="email" placeholder="Seu melhor e-mail" aria-label="Seu melhor e-mail" style="flex:1; min-width:220px; padding:.9rem 1rem; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--white)">
+            <button class="btn" type="submit">Quero a amostra</button>
+          </form>
+          <p style="font-size:.9rem; color:#cbd5e1; margin-top:.4rem">Sem spam. Você pode sair quando quiser.</p>
+        </div>
+        <div class="card">
+          <h2>Bônus especiais</h2>
+          <ul style="margin-top:.6rem; padding-left:1.1rem">
+            <li>Planilha de metas e KPIs</li>
+            <li>50 prompts de anúncios e creativos</li>
+            <li>Pacote de 20 templates de landing pages</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sumário -->
+  <section id="sumario">
+    <div class="container">
+      <h2>O que você vai aprender</h2>
+      <div class="grid grid-3" style="margin-top:1rem">
+        <div class="card"><strong>Cap. 1</strong> — Fundamentos e posicionamento</div>
+        <div class="card"><strong>Cap. 2</strong> — Pesquisa de público e proposta de valor</div>
+        <div class="card"><strong>Cap. 3</strong> — Construindo ofertas irresistíveis</div>
+        <div class="card"><strong>Cap. 4</strong> — Copywriting e persuasão</div>
+        <div class="card"><strong>Cap. 5</strong> — Tráfego orgânico (SEO, conteúdo, social)</div>
+        <div class="card"><strong>Cap. 6</strong> — Tráfego pago (Meta/Google/TikTok)</div>
+        <div class="card"><strong>Cap. 7</strong> — Funis e automações</div>
+        <div class="card"><strong>Cap. 8</strong> — Métricas, testes e escala</div>
+        <div class="card"><strong>Cap. 9</strong> — Estudos de caso</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section id="depoimentos">
+    <div class="container">
+      <h2>Resultados de quem aplicou</h2>
+      <div class="grid grid-3" style="margin-top:1rem">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“Em 30 dias, saí do zero para 112 vendas. Os templates de funil valeram ouro.”</p>
+          <p style="opacity:.8">— Ana M., infoprodutora</p>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“A parte de tráfego pago é simples e direta. Paguei o investimento na primeira campanha.”</p>
+          <p style="opacity:.8">— Lucas F., gestor de tráfego</p>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“Finalmente entendi como criar ofertas que realmente convertem.”</p>
+          <p style="opacity:.8">— Carla S., e-commerce</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oferta / Preço -->
+  <section id="preco">
+    <div class="container">
+      <div class="card" style="padding:1.6rem; display:grid; gap:1rem; align-items:center">
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap; justify-content:space-between">
+          <div>
+            <h2>Oferta de Lançamento</h2>
+            <p>Leve o e-book + 5 bônus por um preço especial por tempo limitado.</p>
+            <div class="prices">
+              <span class="price-old">R$ 29,90 </span>
+              <span class="price-now">R$ 7,90 </span>
+            </div>
+          </div>
+          <div>
+            <a class="btn" href="https://pay.cakto.com.br/saz87io_540379" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </div>
+        <p style="margin:0;color:#cbd5e1">Garantia incondicional de 7 dias. Se não amar, devolvemos 100%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>Perguntas frequentes</h2>
+      <div class="grid" style="margin-top:1rem">
+        <details open>
+          <summary>Como recebo o e-book após a compra?</summary>
+          <p>Você recebe automaticamente no e-mail cadastrado, com link para download imediato em PDF/ePub.</p>
+        </details>
+        <details>
+          <summary>É para iniciantes?</summary>
+          <p>Sim! Começamos do zero e avançamos até campanhas de escala, com exemplos práticos.</p>
+        </details>
+        <details>
+          <summary>Tenho suporte?</summary>
+          <p>Você terá 30 dias de suporte por e-mail para dúvidas relacionadas ao conteúdo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>© <span id="ano"></span> Marketing que Vende. Todos os direitos reservados.</div>
+      <div style="display:flex;gap:1rem">
+        <a href="#" aria-label="Termos">Termos</a>
+        <a href="#" aria-label="Privacidade">Privacidade</a>
+        <a href="mailto:startmilinarie@gmail.com" aria-label="Contato">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Schema.org: Produto/Oferta -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "E-book de Marketing Digital — Domine suas Vendas",
+    "image": ["https://i.imgur.com/8R8ElcS.jpeg"],
+    "description": "Guia prático com estratégias de tráfego, copy e funis para vender todos os dias.",
+    "brand": {"@type":"Brand","name":"Marketing que Vende"},
+    "offers": {
+      "@type": "Offer",
+      "url": "https://pay.cakto.com.br/saz87io_540379",
+      "priceCurrency": "BRL",
+      "price": "7,90",
+      "availability": "https://schema.org/InStock"
+    },
+    "aggregateRating": {"@type": "AggregateRating","ratingValue": "4.9","reviewCount": "320"}
+  }
+  </script>
+
+  <!-- Interações simples -->
+  <script>
+    // Ano atual no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Rolagem suave para âncoras internas
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
